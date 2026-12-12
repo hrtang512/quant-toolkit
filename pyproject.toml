@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant_toolkit"
+version = "0.1.0"
+description = "Small, tested implementations of GARCH volatility, Monte Carlo puzzles, numerical linear algebra, Black-Scholes implied vol, and KL divergence."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Haoran Tang" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "matplotlib>=3.5"]
+
+[project.urls]
+Repository = "https://github.com/hrtang512/quant-toolkit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
